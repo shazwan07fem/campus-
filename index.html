@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="CAMPUS+ USIM ialah platform komuniti dan pengurusan kehidupan kampus untuk pelajar Universiti Sains Islam Malaysia (USIM). Bukan portal rasmi USIM."
+  />
+  <title>CAMPUS+ USIM — Platform Komuniti & Kehidupan Kampus Pelajar</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+</head>
+<body>
+  <!-- Skip Link (WCAG 2.2 AA) -->
+  <a class="skip-link" href="#mainContent">Langkau ke kandungan utama</a>
+
+  <!-- Notis Penafian -->
+  <div class="notice-bar" role="region" aria-label="Notis Platform">
+    <div class="container">
+      <strong>Nota:</strong> CAMPUS+ USIM adalah projek komuniti pelajar dan
+      <strong>bukan portal rasmi</strong> Universiti Sains Islam Malaysia (USIM).
+    </div>
+  </div>
+
+  <!-- Header & Navigation Bar -->
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand" aria-label="CAMPUS+ USIM Halaman Utama">
+        <span class="brand__mark" aria-hidden="true">C+</span>
+        <span>
+          CAMPUS+
+          <span class="brand__sub">KOMUNITI USIM</span>
+        </span>
+      </a>
+
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Buka menu navigasi"
+        aria-expanded="false"
+        aria-controls="navMenu"
+      >
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="pages/directory.html" class="nav-link">Campus Directory</a>
+
+        <div class="nav-dropdown" data-dropdown>
+          <button
+            type="button"
+            class="nav-link nav-dropdown__trigger"
+            data-dropdown-trigger
+            aria-expanded="false"
+            aria-haspopup="true"
+          >
+            <span>Kehidupan Kampus</span>
+            <span class="nav-dropdown__chevron" aria-hidden="true">▼</span>
+          </button>
+          <div class="nav-dropdown__menu" data-dropdown-menu>
+            <a href="pages/cafeteria.html" class="nav-link">Cafeteria &amp; Food</a>
+            <a href="pages/facilities.html" class="nav-link">Campus Facilities</a>
+            <a href="pages/map.html" class="nav-link">Campus Map</a>
+            <a href="pages/colleges.html" class="nav-link">Residential Colleges</a>
+          </div>
+        </div>
+
+        <a href="pages/events.html" class="nav-link">Events</a>
+        <a href="pages/announcements.html" class="nav-link">Announcements</a>
+        <a href="pages/about.html" class="nav-link">About CAMPUS+</a>
+
+        <div class="nav-actions">
+          <a href="pages/login.html" class="btn btn--primary">Log Masuk / Daftar</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="mainContent">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="container hero__grid">
+        <div>
+          <span class="hero__tag">Platform Pelajar USIM • Nilai &amp; Pandan Indah</span>
+          <h1 id="heroTitle" class="hero__title">
+            Urus Kehidupan Kampus <span>USIM</span> dengan Lebih Teratur.
+          </h1>
+          <p class="hero__desc">
+            Satu hab komuniti untuk pelajar USIM mengakses direktori fakulti, kafeteria, kemudahan
+            kampus, peta, kolej kediaman, aktiviti pelajar, serta jadual kelas dan tugasan peribadi.
+          </p>
+          <div class="hero__cta">
+            <a href="pages/login.html" class="btn btn--gold">Daftar Akaun Pelajar</a>
+            <a href="pages/directory.html" class="btn btn--outline-light">Teroka Direktori Kampus</a>
+          </div>
+        </div>
+
+        <aside class="hero__panel" aria-label="Ringkasan Kemudahan Platform">
+          <h2 class="hero__panel-title">Apa yang ada di CAMPUS+?</h2>
+          <div class="hero__stats">
+            <div class="stat-box">
+              <div class="stat-box__value">9 Modul</div>
+              <div class="stat-box__label">Maklumat &amp; Direktori Kampus</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box__value">Jadual</div>
+              <div class="stat-box__label">Kelas &amp; Tugasan Peribadi</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box__value">Disahkan</div>
+              <div class="stat-box__label">Semakan Akaun Pelajar USIM</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-box__value">Responsif</div>
+              <div class="stat-box__label">Telefon, Tablet &amp; Laptop</div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Quick Access Campus Modules -->
+    <section class="section" aria-labelledby="modulesHeading">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Panduan &amp; Kemudahan</span>
+          <h2 id="modulesHeading" class="section__title">Akses Pantas Kehidupan Kampus</h2>
+          <p class="section__subtitle">
+            Pilih kategori di bawah untuk mendapatkan maklumat penting sekitar kampus USIM.
+          </p>
+        </div>
+
+        <div class="grid grid--3">
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🏛️</div>
+            <h3 class="card__title">Campus Directory</h3>
+            <p class="card__text">
+              Senarai fakulti, pusat tanggungjawab, pejabat hal ehwal pelajar dan nombor rujukan penting.
+            </p>
+            <a href="pages/directory.html" class="card__link">Lihat Direktori →</a>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🍽️</div>
+            <h3 class="card__title">Cafeteria &amp; Food</h3>
+            <p class="card__text">
+              Lokasi kafeteria, gerai makanan sekitar kolej kediaman, waktu operasi dan pilihan menu.
+            </p>
+            <a href="pages/cafeteria.html" class="card__link">Teroka Kafeteria →</a>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🏟️</div>
+            <h3 class="card__title">Campus Facilities</h3>
+            <p class="card__text">
+              Maklumat perpustakaan, Pusat Islam, kompleks sukan, klinik kesihatan dan ruang belajar.
+            </p>
+            <a href="pages/facilities.html" class="card__link">Lihat Kemudahan →</a>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🗺️</div>
+            <h3 class="card__title">Campus Map</h3>
+            <p class="card__text">
+              Panduan lokasi bangunan utama, dewan kuliah dan laluan sekitar kampus Nilai.
+            </p>
+            <a href="pages/map.html" class="card__link">Buka Peta Kampus →</a>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🏠</div>
+            <h3 class="card__title">Residential Colleges</h3>
+            <p class="card__text">
+              Info kolej kediaman pelajar termasuk Kolej Kediaman 1, Sutera Indah, Acacia Avenue dan lain-lain.
+            </p>
+            <a href="pages/colleges.html" class="card__link">Lihat Kolej →</a>
+          </article>
+
+          <article class="card">
+            <div class="card__icon" aria-hidden="true">🎓</div>
+            <h3 class="card__title">Student Life &amp; Events</h3>
+            <p class="card__text">
+              Kalendar aktiviti persatuan, program kokurikulum, bengkel akademik dan acara pelajar.
+            </p>
+            <a href="pages/events.html" class="card__link">Lihat Acara →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Announcements & Events Preview -->
+    <section class="section section--alt" aria-labelledby="updatesHeading">
+      <div class="container">
+        <div class="section__header">
+          <span class="section__eyebrow">Terkini di Kampus</span>
+          <h2 id="updatesHeading" class="section__title">Pengumuman &amp; Aktiviti Pelajar</h2>
+          <p class="section__subtitle">
+            Paparan ringkas pengumuman dan acara terkini. Selepas integrasi Supabase, kandungan ini akan dimuatkan secara langsung dari pangkalan data.
+          </p>
+        </div>
+
+        <div class="grid grid--2">
+          <article class="card">
+            <span class="badge badge--navy">Pengumuman</span>
+            <h3 class="card__title">Pendaftaran Akaun Pelajar CAMPUS+ Dibuka</h3>
+            <p class="card__text">
+              Pelajar USIM boleh memohon akaun menggunakan borang pendaftaran. Semua permohonan baharu akan disemak oleh Super Admin sebelum diaktifkan.
+            </p>
+            <a href="pages/announcements.html" class="card__link">Semua Pengumuman →</a>
+          </article>
+
+          <article class="card">
+            <span class="badge badge--gold">Aktiviti Kampus</span>
+            <h3 class="card__title">Minggu Orientasi &amp; Pameran Kelab Pelajar</h3>
+            <p class="card__text">
+              Sertai sesi suai kenal persatuan fakulti dan teroka peluang kepimpinan pelajar sepanjang semester baharu.
+            </p>
+            <a href="pages/events.html" class="card__link">Semua Aktiviti →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Student Dashboard CTA -->
+    <section class="section" aria-labelledby="ctaHeading">
+      <div class="container">
+        <div class="cta-banner">
+          <div>
+            <h2 id="ctaHeading" class="cta-banner__title">
+              Sedia untuk Urus Jadual &amp; Tugasan Anda?
+            </h2>
+            <p class="cta-banner__text">
+              Log masuk ke Student Dashboard untuk menyimpan lokasi kegemaran, mengurus jadual kelas dan menjejak tarikh akhir tugasan anda.
+            </p>
+          </div>
+          <a href="pages/login.html" class="btn btn--gold">Pergi ke Log Masuk</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <h2 class="footer__heading">CAMPUS+ USIM</h2>
+          <p>
+            Platform komuniti dan pengurusan kehidupan kampus untuk pelajar Universiti Sains Islam Malaysia (USIM).
+          </p>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Direktori &amp; Kampus</h2>
+          <ul class="footer__links">
+            <li><a href="pages/directory.html">Campus Directory</a></li>
+            <li><a href="pages/cafeteria.html">Cafeteria &amp; Food</a></li>
+            <li><a href="pages/facilities.html">Campus Facilities</a></li>
+            <li><a href="pages/map.html">Campus Map</a></li>
+            <li><a href="pages/colleges.html">Residential Colleges</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Komuniti</h2>
+          <ul class="footer__links">
+            <li><a href="pages/events.html">Student Life &amp; Events</a></li>
+            <li><a href="pages/announcements.html">Announcements</a></li>
+            <li><a href="pages/about.html">About CAMPUS+</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer__heading">Akaun Pelajar</h2>
+          <ul class="footer__links">
+            <li><a href="pages/login.html">Log Masuk / Daftar</a></li>
+            <li><a href="pages/student-dashboard.html">Student Dashboard</a></li>
+            <li><a href="pages/admin-dashboard.html">Super Admin</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="currentYear">2026</span> CAMPUS+ USIM. Projek Komuniti Pelajar.</p>
+        <p>Penafian: Website ini bukan portal rasmi Universiti Sains Islam Malaysia (USIM).</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main Script -->
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

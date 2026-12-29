@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Super Admin Dashboard CAMPUS+ USIM untuk semakan pelajar, pengurusan pengumuman dan maklumat kampus." />
+  <title>Super Admin Dashboard — CAMPUS+ USIM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body data-page="admin-dashboard">
+  <a class="skip-link" href="#mainContent">Langkau ke kandungan utama</a>
+
+  <div class="notice-bar" role="region" aria-label="Notis Platform">
+    <div class="container">
+      <strong>Super Admin:</strong> Kawalan penuh pengesahan pelajar dan kandungan CAMPUS+ USIM.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand" aria-label="CAMPUS+ USIM Halaman Utama">
+        <span class="brand__mark" aria-hidden="true">C+</span>
+        <span>CAMPUS+<span class="brand__sub">SUPER ADMIN</span></span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="announcements.html" class="nav-link">Announcements</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <div class="nav-actions">
+          <button id="adminLogoutBtn" type="button" class="btn btn--outline btn--sm">Log Keluar</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-hero">
+      <div class="container">
+        <span class="badge badge--gold" style="margin-bottom: 10px;">Super Admin Panel</span>
+        <h1 class="page-hero__title">Pengurusan Sistem CAMPUS+ USIM</h1>
+        <p class="page-hero__desc">Semak permohonan pelajar baharu, urus pengumuman, acara kampus, fakulti, program dan lokasi kampus.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="adminAlert" aria-live="polite"></div>
+
+        <!-- Ringkasan Statistik -->
+        <div class="grid grid--4" style="margin-bottom: 32px;">
+          <article class="stat-card">
+            <div class="stat-card__label">Total Registered Students</div>
+            <div id="statTotal" class="stat-card__value">0</div>
+          </article>
+          <article class="stat-card stat-card--gold">
+            <div class="stat-card__label">Pending Registration</div>
+            <div id="statPending" class="stat-card__value">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__label">Approved Students</div>
+            <div id="statApproved" class="stat-card__value">0</div>
+          </article>
+          <article class="stat-card">
+            <div class="stat-card__label">Rejected Applications</div>
+            <div id="statRejected" class="stat-card__value">0</div>
+          </article>
+        </div>
+
+        <!-- Tabs Pengurusan -->
+        <div class="tabs" role="tablist" aria-label="Bahagian Super Admin">
+          <button type="button" class="tab-btn is-active" data-tab="users">User Management</button>
+          <button type="button" class="tab-btn" data-tab="announcements">Announcement Management</button>
+          <button type="button" class="tab-btn" data-tab="events">Student Events</button>
+          <button type="button" class="tab-btn" data-tab="campus">Campus Info &amp; Faculties</button>
+        </div>
+
+        <!-- Tab 1: User Management -->
+        <div id="panel-users" class="tab-panel">
+          <div class="filter-bar">
+            <label for="userStatusFilter" class="form-label">Tapis Status:</label>
+            <select id="userStatusFilter" class="form-control">
+              <option value="ALL">Semua Pelajar</option>
+              <option value="PENDING">Pending Sahaja</option>
+              <option value="APPROVED">Approved</option>
+              <option value="REJECTED">Rejected</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nama &amp; Email</th>
+                  <th>Fakulti / Program</th>
+                  <th>Tahun / Sem</th>
+                  <th>Status</th>
+                  <th>Tindakan</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="5">Memuatkan senarai pengguna...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 2: Announcement Management -->
+        <div id="panel-announcements" class="tab-panel" hidden>
+          <div class="grid grid--2">
+            <article class="form-card">
+              <h2 id="annFormTitle" class="card__title" style="margin-bottom: 16px;">Tambah Pengumuman</h2>
+              <form id="announcementForm" class="form-grid">
+                <input id="annEditId" type="hidden" />
+                <div class="form-group">
+                  <label for="annTitle" class="form-label form-label--required">Tajuk</label>
+                  <input id="annTitle" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="annCategory" class="form-label">Kategori</label>
+                  <input id="annCategory" type="text" class="form-control" placeholder="Contoh: Akademik, Sistem, Umum" value="Umum" />
+                </div>
+                <div class="form-group">
+                  <label for="annContent" class="form-label form-label--required">Kandungan</label>
+                  <textarea id="annContent" rows="4" class="form-control" required></textarea>
+                </div>
+                <div style="display:flex; gap:10px;">
+                  <button id="annSubmitBtn" type="submit" class="btn btn--primary">Simpan Pengumuman</button>
+                  <button id="annCancelBtn" type="button" class="btn btn--outline" hidden>Batal Edit</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Senarai Pengumuman</h2>
+              <div id="adminAnnouncementsList" class="grid" style="gap: 12px;">
+                <p class="form-hint">Memuatkan pengumuman...</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Student Events -->
+        <div id="panel-events" class="tab-panel" hidden>
+          <div class="grid grid--2">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Tambah Acara Pelajar</h2>
+              <form id="eventForm" class="form-grid">
+                <div class="form-group">
+                  <label for="evTitle" class="form-label form-label--required">Nama Acara</label>
+                  <input id="evTitle" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="evCategory" class="form-label">Kategori</label>
+                  <input id="evCategory" type="text" class="form-control" value="Komuniti" />
+                </div>
+                <div class="form-group">
+                  <label for="evDate" class="form-label">Tarikh Acara</label>
+                  <input id="evDate" type="date" class="form-control" />
+                </div>
+                <div class="form-group">
+                  <label for="evLocation" class="form-label form-label--required">Lokasi</label>
+                  <input id="evLocation" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="evDesc" class="form-label">Penerangan</label>
+                  <textarea id="evDesc" rows="3" class="form-control"></textarea>
+                </div>
+                <button id="evSubmitBtn" type="submit" class="btn btn--primary">Tambah Acara</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Senarai Acara Pelajar</h2>
+              <div id="adminEventsList" class="grid" style="gap: 12px;">
+                <p class="form-hint">Memuatkan acara...</p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 4: Campus Info, Faculties & Programmes -->
+        <div id="panel-campus" class="tab-panel" hidden>
+          <div class="grid grid--2" style="margin-bottom: 24px;">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Tambah Fakulti</h2>
+              <form id="facultyForm" class="form-grid">
+                <div class="form-group">
+                  <label for="facCode" class="form-label form-label--required">Kod Fakulti</label>
+                  <input id="facCode" type="text" class="form-control" placeholder="Contoh: FST" required />
+                </div>
+                <div class="form-group">
+                  <label for="facName" class="form-label form-label--required">Nama Fakulti</label>
+                  <input id="facName" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="facLocation" class="form-label">Lokasi</label>
+                  <input id="facLocation" type="text" class="form-control" placeholder="Kampus Nilai" />
+                </div>
+                <button type="submit" class="btn btn--primary">Tambah Fakulti</button>
+              </form>
+            </article>
+
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Tambah Kafeteria / Kemudahan / Kolej</h2>
+              <form id="campusPlaceForm" class="form-grid">
+                <div class="form-group">
+                  <label for="cpCategory" class="form-label form-label--required">Kategori</label>
+                  <select id="cpCategory" class="form-control" required>
+                    <option value="cafeteria">Cafeteria &amp; Food</option>
+                    <option value="facility">Campus Facilities</option>
+                    <option value="college">Residential Colleges</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="cpName" class="form-label form-label--required">Nama Lokasi</label>
+                  <input id="cpName" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="cpLocation" class="form-label form-label--required">Alamat / Kawasan</label>
+                  <input id="cpLocation" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="cpHours" class="form-label">Waktu Operasi</label>
+                  <input id="cpHours" type="text" class="form-control" placeholder="8:00 PG – 5:00 PTG" />
+                </div>
+                <div class="form-group">
+                  <label for="cpDesc" class="form-label">Penerangan</label>
+                  <textarea id="cpDesc" rows="2" class="form-control"></textarea>
+                </div>
+                <button type="submit" class="btn btn--primary">Simpan Lokasi Kampus</button>
+              </form>
+            </article>
+          </div>
+
+          <article class="card">
+            <h2 class="card__title">Senarai Lokasi Kampus (Kafeteria, Kemudahan &amp; Kolej)</h2>
+            <div id="adminPlacesList" class="grid grid--3" style="margin-top: 12px;">
+              <p class="form-hint">Memuatkan maklumat kampus...</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; <span id="currentYear">2026</span> CAMPUS+ USIM. Super Admin Panel.</p>
+        <p>Penafian: Website ini bukan portal rasmi Universiti Sains Islam Malaysia (USIM).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

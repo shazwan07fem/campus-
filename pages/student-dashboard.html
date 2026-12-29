@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Dashboard CAMPUS+ USIM untuk mengurus profil, jadual kelas, tugasan dan lokasi kegemaran." />
+  <title>Student Dashboard — CAMPUS+ USIM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+  <link rel="stylesheet" href="../assets/css/responsive.css" />
+</head>
+<body data-page="student-dashboard">
+  <a class="skip-link" href="#mainContent">Langkau ke kandungan utama</a>
+
+  <div class="notice-bar" role="region" aria-label="Notis Platform">
+    <div class="container">
+      <strong>Nota:</strong> CAMPUS+ USIM adalah projek komuniti pelajar dan <strong>bukan portal rasmi</strong> USIM.
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="../index.html" class="brand" aria-label="CAMPUS+ USIM Halaman Utama">
+        <span class="brand__mark" aria-hidden="true">C+</span>
+        <span>CAMPUS+<span class="brand__sub">STUDENT PORTAL</span></span>
+      </a>
+      <button id="navToggle" class="nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="navMenu">
+        <span class="nav-toggle__icon" aria-hidden="true"></span>
+      </button>
+      <nav id="navMenu" class="nav-menu" aria-label="Navigasi Utama">
+        <a href="../index.html" class="nav-link">Home</a>
+        <a href="directory.html" class="nav-link">Campus Directory</a>
+        <a href="events.html" class="nav-link">Events</a>
+        <a href="announcements.html" class="nav-link">Announcements</a>
+        <div class="nav-actions">
+          <button id="logoutBtn" type="button" class="btn btn--outline btn--sm">Log Keluar</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="mainContent">
+    <section class="page-hero">
+      <div class="container dash-header" style="margin-bottom: 0;">
+        <div>
+          <span class="badge badge--gold" style="margin-bottom: 10px;">Student Dashboard</span>
+          <h1 id="welcomeHeading" class="page-hero__title">Selamat Datang!</h1>
+          <p id="welcomeSub" class="page-hero__desc">Memuatkan profil pelajar anda...</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="studentAlert" aria-live="polite"></div>
+
+        <!-- Tabs Navigasi Dashboard -->
+        <div class="tabs" role="tablist" aria-label="Bahagian Student Dashboard">
+          <button type="button" class="tab-btn is-active" data-tab="overview">Ringkasan &amp; Profil</button>
+          <button type="button" class="tab-btn" data-tab="schedules">Jadual Kelas</button>
+          <button type="button" class="tab-btn" data-tab="assignments">Senarai Tugasan</button>
+          <button type="button" class="tab-btn" data-tab="places">Lokasi Kegemaran</button>
+        </div>
+
+        <!-- Tab 1: Ringkasan, Profil, Pengumuman & Aktiviti -->
+        <div id="panel-overview" class="tab-panel">
+          <div class="grid grid--2" style="margin-bottom: 32px;">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Profil Pelajar</h2>
+              <form id="profileForm" class="form-grid">
+                <div class="form-group">
+                  <label for="profName" class="form-label">Nama Penuh</label>
+                  <input id="profName" type="text" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail" class="form-label">Email</label>
+                  <input id="profEmail" type="email" class="form-control" disabled />
+                </div>
+                <div class="form-group">
+                  <label for="profYear" class="form-label">Tahun Pengajian</label>
+                  <select id="profYear" class="form-control">
+                    <option value="1">Tahun 1</option>
+                    <option value="2">Tahun 2</option>
+                    <option value="3">Tahun 3</option>
+                    <option value="4">Tahun 4</option>
+                    <option value="5">Tahun 5</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="profSemester" class="form-label">Semester</label>
+                  <select id="profSemester" class="form-control">
+                    <option value="1">Semester 1</option>
+                    <option value="2">Semester 2</option>
+                    <option value="3">Semester 3</option>
+                  </select>
+                </div>
+                <button id="saveProfileBtn" type="submit" class="btn btn--primary">Simpan Profil</button>
+              </form>
+            </article>
+
+            <div class="grid" style="gap: 20px;">
+              <article class="card">
+                <h2 class="card__title">Pengumuman Terkini</h2>
+                <div id="dashAnnouncements" class="grid" style="gap: 12px;">
+                  <p class="form-hint">Memuatkan pengumuman...</p>
+                </div>
+              </article>
+
+              <article class="card">
+                <h2 class="card__title">Aktiviti Kampus</h2>
+                <div id="dashEvents" class="grid" style="gap: 12px;">
+                  <p class="form-hint">Memuatkan aktiviti...</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Jadual Kelas -->
+        <div id="panel-schedules" class="tab-panel" hidden>
+          <div class="grid grid--2">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Tambah Jadual Kelas</h2>
+              <form id="scheduleForm" class="form-grid">
+                <div class="form-group">
+                  <label for="schedCode" class="form-label form-label--required">Kod Kursus</label>
+                  <input id="schedCode" type="text" class="form-control" placeholder="Contoh: SKJ3013" required />
+                </div>
+                <div class="form-group">
+                  <label for="schedName" class="form-label form-label--required">Nama Kursus</label>
+                  <input id="schedName" type="text" class="form-control" placeholder="Contoh: Keselamatan Rangkaian" required />
+                </div>
+                <div class="form-group">
+                  <label for="schedDay" class="form-label form-label--required">Hari</label>
+                  <select id="schedDay" class="form-control" required>
+                    <option value="Isnin">Isnin</option>
+                    <option value="Selasa">Selasa</option>
+                    <option value="Rabu">Rabu</option>
+                    <option value="Khamis">Khamis</option>
+                    <option value="Jumaat">Jumaat</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="schedStart" class="form-label form-label--required">Masa Mula</label>
+                  <input id="schedStart" type="time" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="schedEnd" class="form-label form-label--required">Masa Tamat</label>
+                  <input id="schedEnd" type="time" class="form-control" required />
+                </div>
+                <div class="form-group">
+                  <label for="schedLocation" class="form-label">Lokasi / Dewan Kuliah</label>
+                  <input id="schedLocation" type="text" class="form-control" placeholder="Contoh: DKP 3, FST" />
+                </div>
+                <button id="addScheduleBtn" type="submit" class="btn btn--primary">Tambah Kelas</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Jadual Kelas Anda</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Hari</th>
+                      <th>Kursus</th>
+                      <th>Masa</th>
+                      <th>Lokasi</th>
+                      <th>Tindakan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="scheduleTableBody">
+                    <tr><td colspan="5">Memuatkan jadual...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 3: Senarai Tugasan -->
+        <div id="panel-assignments" class="tab-panel" hidden>
+          <div class="grid grid--2">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Tambah Tugasan</h2>
+              <form id="assignmentForm" class="form-grid">
+                <div class="form-group">
+                  <label for="assignTitle" class="form-label form-label--required">Tajuk Tugasan</label>
+                  <input id="assignTitle" type="text" class="form-control" placeholder="Contoh: Laporan Projek Mini" required />
+                </div>
+                <div class="form-group">
+                  <label for="assignCourse" class="form-label">Kod Kursus</label>
+                  <input id="assignCourse" type="text" class="form-control" placeholder="Contoh: SKJ3013" />
+                </div>
+                <div class="form-group">
+                  <label for="assignDue" class="form-label form-label--required">Tarikh Akhir</label>
+                  <input id="assignDue" type="date" class="form-control" required />
+                </div>
+                <button id="addAssignmentBtn" type="submit" class="btn btn--primary">Tambah Tugasan</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Senarai Tugasan Anda</h2>
+              <div class="table-wrap">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Tugasan</th>
+                      <th>Tarikh Akhir</th>
+                      <th>Status</th>
+                      <th>Tindakan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="assignmentTableBody">
+                    <tr><td colspan="4">Memuatkan tugasan...</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 4: Lokasi Kegemaran -->
+        <div id="panel-places" class="tab-panel" hidden>
+          <div class="grid grid--2">
+            <article class="form-card">
+              <h2 class="card__title" style="margin-bottom: 16px;">Simpan Lokasi Kegemaran</h2>
+              <form id="placeForm" class="form-grid">
+                <div class="form-group">
+                  <label for="placeName" class="form-label form-label--required">Nama Lokasi</label>
+                  <input id="placeName" type="text" class="form-control" placeholder="Contoh: Aras 3 Perpustakaan USIM" required />
+                </div>
+                <div class="form-group">
+                  <label for="placeCategory" class="form-label">Kategori</label>
+                  <select id="placeCategory" class="form-control">
+                    <option value="Belajar">Ruang Belajar</option>
+                    <option value="Makanan">Kafeteria &amp; Makanan</option>
+                    <option value="Kemudahan">Kemudahan</option>
+                    <option value="Kolej">Kolej Kediaman</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="placeNotes" class="form-label">Nota</label>
+                  <input id="placeNotes" type="text" class="form-control" placeholder="Contoh: Ada soket & Wi-Fi laju" />
+                </div>
+                <button id="addPlaceBtn" type="submit" class="btn btn--primary">Simpan Lokasi</button>
+              </form>
+            </article>
+
+            <article class="card">
+              <h2 class="card__title">Lokasi Kegemaran Anda</h2>
+              <div id="savedPlacesList" class="grid" style="gap: 12px;">
+                <p class="form-hint">Memuatkan lokasi kegemaran...</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__bottom">
+        <p>&copy; <span id="currentYear">2026</span> CAMPUS+ USIM. Projek Komuniti Pelajar.</p>
+        <p>Penafian: Website ini bukan portal rasmi Universiti Sains Islam Malaysia (USIM).</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="../assets/js/main.js"></script>
+  <script type="module" src="../assets/js/student.js"></script>
+</body>
+</html>
